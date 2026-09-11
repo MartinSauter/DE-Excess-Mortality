@@ -64,10 +64,25 @@ plt.ylabel("Pearson Cross-Correlation")
 
 plt.show()
 
+#################################
+#
+#   Add. for CI
+#
+#################################
 best_lag = lags[np.argmax(corrs)]
+best_r= max(corrs)
+
+N=len(x)-abs(best_lag)
+z=np.arctanh(best_r)
+ci=np.tanh(z+np.array([-1,1])*1.96/np.sqrt(N-3))
+
 
 print("Best Lag:", best_lag)
 print("Max Corr:", max(corrs))
+print("95% CI",ci)
+
+
+
 
 """
 

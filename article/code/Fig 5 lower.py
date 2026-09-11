@@ -11,7 +11,7 @@ import pandas as pd
 
 from cycler import cycler
 
-from scipy.stats import linregress
+from scipy.stats import linregress,t
 
 from math import log  # ln !
 
@@ -79,8 +79,21 @@ ax.plot(ag[1:],ex[1:], color="salmon",marker="o",markerfacecolor="salmon",
 
 
 lr=linregress(ag[3:],np.log10(ex[3:]))
+
+
               
 f=np.exp(log(10)*(lr.intercept+lr.slope*ag))
+
+ci = lr.slope + np.array([-1, 1]) * t.ppf(0.975, len(ag[3:]) - 2) * lr.stderr
+
+print("Slope:", lr.slope)
+print("95% CI:", ci)
+
+'''
+Slope: 0.051681454806439014
+95% CI: [0.0248769  0.07848601]
+'''
+
          
 ax.plot(ag[1:],f[1:],ls="-",lw=2,color="dodgerblue",
         label="Exponential Fit", alpha=0.5)
@@ -93,7 +106,7 @@ ax.set_ylabel("Relative Risk for Excess Deaths in Age Group")
 ax.grid(True)
 ax.legend(loc="upper left",edgecolor="white")
 
-print(f"{lr.slope}")
+#print(f"{lr.slope}")
 plt.savefig("../figures/Fig 5b exzm rel risk.tif",
             dpi=600,pil_kwargs={"compression": "tiff_lzw"})
 plt.savefig("../figures/Fig 5b exzm rel risk.png",dpi=1000)

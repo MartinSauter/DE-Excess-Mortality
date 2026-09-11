@@ -10,7 +10,7 @@ import numpy as np
 from cycler import cycler
 import pandas as pd
 
-from scipy.stats import linregress
+from scipy.stats import linregress,t
 
 from math import log  # ln !
 
@@ -67,6 +67,19 @@ lr=linregress(ag[1:9],np.log10(c19[1:9]/pop2022[1:9]))
 print(lr)
               
 f=np.exp(log(10)*(lr.intercept+lr.slope*ag[1:9]))
+
+
+ci = lr.slope + np.array([-1, 1]) * t.ppf(0.975, len(ag[1:]) - 2) * lr.stderr
+
+print("Slope:", lr.slope)
+print("95% CI:", ci)
+
+'''
+
+Slope: 0.048134594926674885
+95% CI: [0.04613641 0.05013278]
+
+'''
          
 ax.plot(ag[1:9],f,ls="-",lw=2,color="dodgerblue",
         label="Exponential Fit", alpha=0.5)

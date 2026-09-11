@@ -196,7 +196,7 @@ plt.tight_layout()
 
 
 
-plt.savefig("../figures/Fig 3 ÜS AG 13-19 3x20 gruppen.png",dpi=1000)
+# plt.savefig("../figures/Fig 3 ÜS AG 13-19 3x20 gruppen.png",dpi=1000)
 
-plt.savefig("../figures/Fig 3 ÜS AG 13-19 3x20 gruppen.tif",dpi=600,
-            pil_kwargs={"compression": "tiff_lzw"})
+# plt.savefig("../figures/Fig 3 ÜS AG 13-19 3x20 gruppen.tif",dpi=600,
+#             pil_kwargs={"compression": "tiff_lzw"})
